@@ -266,6 +266,128 @@
             <div class="tip-item"><strong>If stuck after 10 mins:</strong> Read hints only, retry tomorrow</div>
         </div>
 
+        <div class="tips-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;" onclick="togglePatterns()">
+                <div class="tips-title">🎯 Pattern Recognition Guide</div>
+                <div id="patternsToggle" style="font-size: 24px; color: #667eea;">▼</div>
+            </div>
+            <div id="patternsContent" style="display: none; margin-top: 15px;">
+                
+                <div style="background: #f0f7ff; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                    <strong style="color: #667eea; font-size: 16px;">🔍 Quick Pattern Recognition:</strong>
+                    <div style="margin-top: 10px; display: grid; gap: 8px;">
+                        <div><strong>See "subarray/substring"</strong> → Sliding window or prefix sum</div>
+                        <div><strong>See "k closest/largest/smallest"</strong> → Heap</div>
+                        <div><strong>See "all combinations/permutations"</strong> → Backtracking</div>
+                        <div><strong>See "minimum/maximum path"</strong> → DP or DFS</div>
+                        <div><strong>See "in-place, O(1) space"</strong> → Two pointers</div>
+                        <div><strong>See "optimize decisions"</strong> → Greedy or DP</div>
+                        <div><strong>See "graph/grid traversal"</strong> → BFS/DFS</div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px;">
+                    
+                    <div style="background: #fff9f0; padding: 15px; border-radius: 8px; border-left: 4px solid #ff9800;">
+                        <div style="font-weight: 600; color: #ff9800; margin-bottom: 10px; font-size: 16px;">⭐ CORE PATTERNS (Must Know)</div>
+                        
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-weight: 600; color: #333; margin-bottom: 4px;">1. Arrays & Hashing</div>
+                            <div style="font-size: 13px; color: #666;">Two Sum, Sliding Window, Prefix Sum, Subarrays</div>
+                        </div>
+                        
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-weight: 600; color: #333; margin-bottom: 4px;">2. Two Pointers</div>
+                            <div style="font-size: 13px; color: #666;">Opposite ends, Same direction, Fast & Slow</div>
+                        </div>
+                        
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-weight: 600; color: #333; margin-bottom: 4px;">3. Binary Search</div>
+                            <div style="font-size: 13px; color: #666;">Classic, Rotated array, Finding boundaries</div>
+                        </div>
+                        
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-weight: 600; color: #333; margin-bottom: 4px;">4. Trees (BFS/DFS)</div>
+                            <div style="font-size: 13px; color: #666;">Level order, Path problems, BST ops, LCA</div>
+                        </div>
+                        
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-weight: 600; color: #333; margin-bottom: 4px;">5. Graphs</div>
+                            <div style="font-size: 13px; color: #666;">DFS/BFS, Cycle detection, Topological Sort, Union Find</div>
+                        </div>
+                        
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-weight: 600; color: #333; margin-bottom: 4px;">6. Dynamic Programming ⚠️</div>
+                            <div style="font-size: 13px; color: #666;">1D DP, 2D DP, Knapsack (hardest but important)</div>
+                        </div>
+                        
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-weight: 600; color: #333; margin-bottom: 4px;">7. Stack/Queue</div>
+                            <div style="font-size: 13px; color: #666;">Monotonic stack, Valid Parentheses, BFS queue</div>
+                        </div>
+                        
+                        <div>
+                            <div style="font-weight: 600; color: #333; margin-bottom: 4px;">8. Backtracking</div>
+                            <div style="font-size: 13px; color: #666;">Combinations, Permutations, Subsets, Word Search</div>
+                        </div>
+                    </div>
+
+                    <div style="background: #f0fff4; padding: 15px; border-radius: 8px; border-left: 4px solid #51cf66;">
+                        <div style="font-weight: 600; color: #51cf66; margin-bottom: 10px; font-size: 16px;">✓ SECONDARY PATTERNS (Nice to Have)</div>
+                        
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-weight: 600; color: #333; margin-bottom: 4px;">9. Heap/Priority Queue</div>
+                            <div style="font-size: 13px; color: #666;">Top K elements, Merge K lists, Meeting Rooms II</div>
+                        </div>
+                        
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-weight: 600; color: #333; margin-bottom: 4px;">10. Intervals</div>
+                            <div style="font-size: 13px; color: #666;">Merge intervals, Insert interval, Meeting rooms</div>
+                        </div>
+                        
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-weight: 600; color: #333; margin-bottom: 4px;">11. Linked Lists</div>
+                            <div style="font-size: 13px; color: #666;">Reverse patterns, Fast & slow, Merge lists</div>
+                        </div>
+                        
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-weight: 600; color: #333; margin-bottom: 4px;">12. Bit Manipulation</div>
+                            <div style="font-size: 13px; color: #666;">XOR tricks, Counting bits, Single number</div>
+                        </div>
+                        
+                        <div>
+                            <div style="font-weight: 600; color: #333; margin-bottom: 4px;">13. Greedy</div>
+                            <div style="font-size: 13px; color: #666;">Jump Game, Gas Station, Activity selection</div>
+                        </div>
+                    </div>
+
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #999;">
+                        <div style="font-weight: 600; color: #666; margin-bottom: 10px; font-size: 16px;">◎ RARE PATTERNS (5% of Interviews)</div>
+                        
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-weight: 600; color: #333; margin-bottom: 4px;">14. Trie</div>
+                            <div style="font-size: 13px; color: #666;">Word Search II, Autocomplete</div>
+                        </div>
+                        
+                        <div>
+                            <div style="font-weight: 600; color: #333; margin-bottom: 4px;">15. Advanced Graph</div>
+                            <div style="font-size: 13px; color: #666;">Dijkstra's, Minimum Spanning Tree</div>
+                        </div>
+
+                        <div style="margin-top: 20px; padding: 12px; background: white; border-radius: 6px;">
+                            <div style="font-weight: 600; color: #667eea; margin-bottom: 8px;">📊 Your Priority Focus:</div>
+                            <div style="font-size: 13px; color: #666; line-height: 1.6;">
+                                <strong>Week 1-2:</strong> DP, Backtracking, Graph traversals<br>
+                                <strong>Week 3:</strong> Trees, Sliding Window, Two pointers<br>
+                                <strong>Week 4:</strong> Stack, Intervals, Company-specific
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
         <div id="weeksContainer"></div>
 
         <div class="tips-section">
@@ -513,6 +635,18 @@
                 localStorage.removeItem('leetcodeProgress');
                 renderWeeks();
                 updateStats();
+            }
+        }
+
+        function togglePatterns() {
+            const content = document.getElementById('patternsContent');
+            const toggle = document.getElementById('patternsToggle');
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                toggle.textContent = '▲';
+            } else {
+                content.style.display = 'none';
+                toggle.textContent = '▼';
             }
         }
 
