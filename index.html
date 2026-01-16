@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode Interview Prep Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        .week-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .week-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .week-title {
+            font-size: 22px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .week-progress {
+            font-size: 14px;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .task-item:hover {
+            background: #f0f2f5;
+            transform: translateX(5px);
+        }
+
+        .task-item.completed {
+            opacity: 0.6;
+            background: #e8f5e9;
+        }
+
+        .task-checkbox {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .task-content {
+            flex: 1;
+        }
+
+        .task-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .task-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .task-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #667eea;
+            color: white;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-top: 8px;
+            margin-right: 5px;
+        }
+
+        .task-tag.review {
+            background: #ff6b6b;
+        }
+
+        .task-tag.new {
+            background: #51cf66;
+        }
+
+        .tips-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .tips-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .tip-item {
+            padding: 12px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .reset-button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .reset-button:hover {
+            background: #ee5a52;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 LeetCode Interview Prep</h1>
+            <p class="subtitle">4-Week Structured Plan • Focus on depth, not breadth</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="completedCount">0</div>
+                <div class="stat-label">Tasks Completed</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="overallProgress" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="currentWeek">Week 1</div>
+                <div class="stat-label">Current Focus</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="streak">0</div>
+                <div class="stat-label">Day Streak</div>
+            </div>
+        </div>
+
+        <div class="tips-section">
+            <div class="tips-title">💡 Daily Workflow</div>
+            <div class="tip-item"><strong>Morning (15 mins):</strong> Review one old problem's pattern before work</div>
+            <div class="tip-item"><strong>Evening (45 mins):</strong> Attempt today's problem with 25-min timer</div>
+            <div class="tip-item"><strong>After solving:</strong> Write down the pattern and explain out loud</div>
+            <div class="tip-item"><strong>If stuck after 10 mins:</strong> Read hints only, retry tomorrow</div>
+        </div>
+
+        <div id="weeksContainer"></div>
+
+        <div class="tips-section">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="tips-title">🔄 Reset Progress</div>
+                <button class="reset-button" onclick="resetProgress()">Reset All</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const weeksPlan = [
+            {
+                week: 1,
+                title: "Week 1: Foundation Review (No New Problems)",
+                description: "Identify and redo your weakest problems",
+                tasks: [
+                    {
+                        title: "Day 1-2: Audit your weak spots",
+                        description: "Go through Neetcode 150, mark 20 problems where you struggled or needed help. Focus on: Arrays, Two Pointers, Sliding Window problems.",
+                        tags: ["review", "planning"]
+                    },
+                    {
+                        title: "Day 3: Redo 3 Array/Hashing problems",
+                        description: "From your weak list. Set 25-min timer per problem. Write down the pattern after solving.",
+                        tags: ["review", "arrays"]
+                    },
+                    {
+                        title: "Day 4: Redo 3 Two Pointer problems",
+                        description: "Examples: Container with Most Water, 3Sum, Trapping Rain Water. Focus on explaining the approach out loud.",
+                        tags: ["review", "two-pointers"]
+                    },
+                    {
+                        title: "Day 5: Redo 3 Sliding Window problems",
+                        description: "Examples: Longest Substring Without Repeating, Minimum Window Substring. Document when to expand vs shrink window.",
+                        tags: ["review", "sliding-window"]
+                    },
+                    {
+                        title: "Day 6-7: Review all 9 problems again",
+                        description: "Try solving without looking at notes. This is spaced repetition - the key to retention.",
+                        tags: ["review", "spaced-repetition"]
+                    }
+                ]
+            },
+            {
+                week: 2,
+                title: "Week 2: Pattern Solidification",
+                description: "Continue review with new pattern categories",
+                tasks: [
+                    {
+                        title: "Day 8-9: Redo 4 Tree problems",
+                        description: "Focus on: Level Order Traversal, Validate BST, Lowest Common Ancestor, Max Depth. Master BFS vs DFS decision.",
+                        tags: ["review", "trees"]
+                    },
+                    {
+                        title: "Day 10-11: Redo 4 Graph problems",
+                        description: "Number of Islands, Course Schedule, Clone Graph, Pacific Atlantic. Nail BFS/DFS on graphs.",
+                        tags: ["review", "graphs"]
+                    },
+                    {
+                        title: "Day 12: Redo 3 Stack problems",
+                        description: "Valid Parentheses, Min Stack, Daily Temperatures. Recognize when stack is the right data structure.",
+                        tags: ["review", "stacks"]
+                    },
+                    {
+                        title: "Day 13-14: Weekend review session",
+                        description: "Redo 5 problems from Week 1 that felt hardest. You should be faster now.",
+                        tags: ["review", "spaced-repetition"]
+                    }
+                ]
+            },
+            {
+                week: 3,
+                title: "Week 3: Company-Targeted Practice",
+                description: "Focus on companies you're interviewing with",
+                tasks: [
+                    {
+                        title: "Day 15-16: Meta tagged problems",
+                        description: "Do 3 Medium problems tagged 'Meta' on LeetCode. Focus on: subarray sums, string manipulation, tree traversals.",
+                        tags: ["new", "company-specific"]
+                    },
+                    {
+                        title: "Day 17-18: Dell/Capgemini patterns",
+                        description: "Do 3 problems from these companies. Usually focus on: practical algorithms, data structures, system design thinking.",
+                        tags: ["new", "company-specific"]
+                    },
+                    {
+                        title: "Day 19: Dynamic Programming basics",
+                        description: "Redo: Climbing Stairs, Coin Change, Longest Common Subsequence. Understand the recurrence relation.",
+                        tags: ["review", "dynamic-programming"]
+                    },
+                    {
+                        title: "Day 20-21: Mock interview practice",
+                        description: "Use Pramp or practice with a friend. Do 2 problems under interview conditions. Focus on talking through your approach.",
+                        tags: ["new", "mock-interview"]
+                    }
+                ]
+            },
+            {
+                week: 4,
+                title: "Week 4: Interview Ready",
+                description: "Final preparation and confidence building",
+                tasks: [
+                    {
+                        title: "Day 22-23: Target company deep dive",
+                        description: "Do 4 problems from your upcoming interview companies. Read the solutions discussion to see optimal approaches.",
+                        tags: ["new", "company-specific"]
+                    },
+                    {
+                        title: "Day 24: Review all weak patterns",
+                        description: "Go through your notes. Redo 1-2 problems from each pattern category you struggled with most.",
+                        tags: ["review", "comprehensive"]
+                    },
+                    {
+                        title: "Day 25-26: Mock interviews",
+                        description: "Do 2 full mock interviews (2 problems each). Practice explaining your thought process clearly.",
+                        tags: ["new", "mock-interview"]
+                    },
+                    {
+                        title: "Day 27-28: Light review + confidence",
+                        description: "Do 2 Easy-Medium problems daily just to stay sharp. Focus on problems you've solved before to build confidence.",
+                        tags: ["review", "confidence"]
+                    }
+                ]
+            }
+        ];
+
+        function loadProgress() {
+            const saved = localStorage.getItem('leetcodeProgress');
+            return saved ? JSON.parse(saved) : {};
+        }
+
+        function saveProgress(progress) {
+            localStorage.setItem('leetcodeProgress', JSON.stringify(progress));
+        }
+
+        function calculateStreak() {
+            const progress = loadProgress();
+            const dates = Object.keys(progress).filter(key => key.startsWith('date_'));
+            if (dates.length === 0) return 0;
+            
+            dates.sort().reverse();
+            let streak = 0;
+            let currentDate = new Date();
+            currentDate.setHours(0, 0, 0, 0);
+            
+            for (let dateStr of dates) {
+                const taskDate = new Date(dateStr.replace('date_', ''));
+                taskDate.setHours(0, 0, 0, 0);
+                const diffDays = Math.floor((currentDate - taskDate) / (1000 * 60 * 60 * 24));
+                
+                if (diffDays === streak) {
+                    streak++;
+                } else {
+                    break;
+                }
+            }
+            
+            return streak;
+        }
+
+        function toggleTask(weekNum, taskIndex) {
+            const progress = loadProgress();
+            const key = `week${weekNum}_task${taskIndex}`;
+            const dateKey = `date_${new Date().toISOString().split('T')[0]}`;
+            
+            progress[key] = !progress[key];
+            if (progress[key]) {
+                progress[dateKey] = true;
+            }
+            
+            saveProgress(progress);
+            renderWeeks();
+            updateStats();
+        }
+
+        function updateStats() {
+            const progress = loadProgress();
+            const totalTasks = weeksPlan.reduce((sum, week) => sum + week.tasks.length, 0);
+            const completedTasks = Object.keys(progress).filter(key => 
+                key.startsWith('week') && progress[key]
+            ).length;
+            
+            document.getElementById('completedCount').textContent = completedTasks;
+            document.getElementById('overallProgress').style.width = 
+                `${(completedTasks / totalTasks) * 100}%`;
+            
+            const currentWeekNum = Math.min(Math.floor(completedTasks / 7) + 1, 4);
+            document.getElementById('currentWeek').textContent = `Week ${currentWeekNum}`;
+            
+            document.getElementById('streak').textContent = calculateStreak();
+        }
+
+        function renderWeeks() {
+            const progress = loadProgress();
+            const container = document.getElementById('weeksContainer');
+            container.innerHTML = '';
+            
+            weeksPlan.forEach(week => {
+                const weekDiv = document.createElement('div');
+                weekDiv.className = 'week-section';
+                
+                const completedInWeek = week.tasks.filter((_, i) => 
+                    progress[`week${week.week}_task${i}`]
+                ).length;
+                
+                weekDiv.innerHTML = `
+                    <div class="week-header">
+                        <div>
+                            <div class="week-title">${week.title}</div>
+                            <div style="color: #666; font-size: 14px; margin-top: 5px;">${week.description}</div>
+                        </div>
+                        <div class="week-progress">${completedInWeek}/${week.tasks.length} done</div>
+                    </div>
+                    <div class="task-list">
+                        ${week.tasks.map((task, index) => {
+                            const isCompleted = progress[`week${week.week}_task${index}`];
+                            return `
+                                <div class="task-item ${isCompleted ? 'completed' : ''}">
+                                    <input type="checkbox" 
+                                           class="task-checkbox" 
+                                           ${isCompleted ? 'checked' : ''}
+                                           onchange="toggleTask(${week.week}, ${index})">
+                                    <div class="task-content">
+                                        <div class="task-title">${task.title}</div>
+                                        <div class="task-description">${task.description}</div>
+                                        <div>
+                                            ${task.tags.map(tag => 
+                                                `<span class="task-tag ${tag}">${tag}</span>`
+                                            ).join('')}
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+                
+                container.appendChild(weekDiv);
+            });
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure? This will reset all your progress.')) {
+                localStorage.removeItem('leetcodeProgress');
+                renderWeeks();
+                updateStats();
+            }
+        }
+
+        // Initialize
+        renderWeeks();
+        updateStats();
+    </script>
+</body>
+</html>
